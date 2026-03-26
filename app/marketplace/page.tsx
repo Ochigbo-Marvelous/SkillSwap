@@ -10,7 +10,7 @@ function SkillCard({ skill, onOpenRequest }: { skill: any, onOpenRequest: (skill
   const [isExpanded, setIsExpanded] = useState(false);
   const isLong = skill.description?.length > 120;
 
-  // Extract rating from the manually merged data
+  // Function to Extract rating from the manually merged data
   const ratingData = skill.rating_info;
   const rating = ratingData?.avg_rating || "No reviews";
   const totalReviews = ratingData?.total_reviews || 0;
@@ -91,7 +91,7 @@ export default function Marketplace() {
       return;
     }
 
-    // STEP 1: Fetch all skills (except user's own)
+    // Function to Fetch all skills (except user's own)
     const { data: skillsData, error: skillsError } = await supabase
       .from("skills")
       .select("*")
@@ -104,12 +104,12 @@ export default function Marketplace() {
       return;
     }
 
-    // STEP 2: Fetch all ratings from the view
+    // Function to Fetch all ratings from the view
     const { data: ratingsData } = await supabase
       .from("user_ratings")
       .select("*");
 
-    // STEP 3: Manually merge them (This avoids the PGRST200 Join Error)
+    // Function to Manually merge them (This avoids the PGRST200 Join Error)
     const combined = skillsData.map(skill => {
       const ratingInfo = ratingsData?.find(r => r.user_id === skill.user_id);
       return {

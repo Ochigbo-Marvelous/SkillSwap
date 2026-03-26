@@ -26,14 +26,14 @@ export default function Sessions() {
     if (!user) return;
     setCurrentUserId(user.id);
 
-    // 1. Fetch Incoming Requests
+    // Function to Fetch Incoming Requests
     const { data: incoming } = await supabase
       .from("swaps")
       .select("*")
       .eq("receiver_id", user.id)
       .eq("status", "pending");
 
-    // 2. Fetch Active Sessions + WhatsApp link
+    // Function to Fetch Active Sessions + WhatsApp link
     const { data: active } = await supabase
       .from("swaps")
       .select(`

@@ -13,7 +13,7 @@ export default function PostSkillModal({ isOpen, onClose, userName }: {
   const [category, setCategory] = useState("Coding");
   const [description, setDescription] = useState("");
   const [whatsapp, setWhatsapp] = useState("");
-  const [portfolio, setPortfolio] = useState(""); // NEW: Portfolio State
+  const [portfolio, setPortfolio] = useState(""); 
   const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -36,7 +36,7 @@ export default function PostSkillModal({ isOpen, onClose, userName }: {
         category: category,
         description: description,
         whatsapp_link: whatsapp,
-        portfolio_link: portfolio, // NEW: Saving Portfolio Link
+        portfolio_link: portfolio, 
       },
     ]);
 

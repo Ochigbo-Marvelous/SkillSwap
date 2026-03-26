@@ -36,7 +36,7 @@ export default function ReviewModal({
     if (error) {
       alert("Error saving review: " + error.message);
     } else {
-      // Update swap to show review is done (optional)
+      
       await supabase.from("swaps").update({ status: 'reviewed' }).eq('id', swap.id);
       alert("Review submitted! The scholar will see it on their profile.");
       onClose();

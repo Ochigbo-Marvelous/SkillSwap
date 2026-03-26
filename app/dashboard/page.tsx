@@ -10,7 +10,7 @@ import Link from "next/link";
 export default function Dashboard() {
   const router = useRouter();
   const [userName, setUserName] = useState("Scholar");
-  const [activeCount, setActiveCount] = useState(0); // New state for counter
+  const [activeCount, setActiveCount] = useState(0); 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -20,7 +20,7 @@ export default function Dashboard() {
       if (user) {
         setUserName(user.user_metadata.full_name || "Scholar");
 
-        // Fetch actual count of accepted swaps
+        // Function to Fetch actual count of accepted swaps
         const { count, error } = await supabase
           .from("swaps")
           .select("*", { count: 'exact', head: true })
